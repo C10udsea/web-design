@@ -127,31 +127,3 @@ all('dialog').forEach(d=>{
     if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)d.close();
   };
 });
-
-const lightbox=$('#lightbox');
-let slide=0;
-function showPhoto(idx){
-  slide=(idx+photos.length)%photos.length;
-  const [caption,path]=photos[slide];
-  $('#picture').src=base+path;
-  $('#picture').alt=caption;
-  $('#caption').textContent=caption;
-  $('#position').textContent=`${slide+1} / ${photos.length}`;
-  if(!lightbox.open)lightbox.showModal();
-}
-$('#pictures').innerHTML=photos.slice(0,4).map(([name,path])=>`
-  <button class="box"><img loading="lazy" alt="" src="${base+path}">${name}</button>`).join('');
-all('#pictures button').forEach((b,i)=>b.onclick=()=>showPhoto(i));
-$('#viewPhotos').onclick=()=>showPhoto(0);
-$('#prev').onclick=()=>showPhoto(slide-1);
-$('#next').onclick=()=>showPhoto(slide+1);
-lightbox.onkeydown=e=>{
-  if(e.key==='ArrowLeft')showPhoto(slide-1);
-  if(e.key==='ArrowRight')showPhoto(slide+1);
-};
-let startX;
-$('#picture').ontouchstart=e=>startX=e.touches[0].clientX;
-$('#picture').ontouchend=e=>{
-  const delta=e.changedTouches[0].clientX-startX;
-  if(Math.abs(delta)>50)showPhoto(slide-Math.sign(delta));
-};

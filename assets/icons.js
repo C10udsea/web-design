@@ -11,12 +11,6 @@ const sprites = {
     ['#fff4ce','M2 6h6v1H2zM9 5h5v1H9zM1 8h13v1H1z'],
     ['#ffdb5a','M1 9h13v4H1zM8 7h6v1H8z']
   ],
-  photo: [
-    ['#182741','M1 3h14v1h1v10h-1v1H1v-1H0V4h1z'],
-    ['#fff8db','M1 4h14v10H1z'],['#74ccff','M2 5h12v7H2z'],
-    ['#ffdd59','M10 6h2v2h-2z'],['#29ae74','M2 10h1V9h1V8h2v1h1v1h2v1h1v1H2z'],
-    ['#95d849','M7 12v-1h2v-1h2V9h2v1h1v2z']
-  ],
   pencil: [
     ['#182741','M11 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H3v1H0v-3h1v-3h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1h1z'],
     ['#ff7a8c','M11 1h2v1h1v1h1v2h-2V4h-1V3h-1V2h-1V1z'],

@@ -16,7 +16,7 @@ button:disabled{opacity:.5;cursor:default}
 .btn{--lift:2px;min-height:40px;padding:0 16px;border-radius:9px;transition:transform .15s,box-shadow .15s,background-color .15s}
 .primary,nav a[aria-current],.btn[aria-pressed=true]{color:#182841;background:var(--gold)}
 header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:3px solid var(--edge)}
-.bar,.settings,nav,.section-head,.paging,.modal-head,footer .wrap,.actions,.tool-row{display:flex;align-items:center}
+.bar,.settings,nav,.section-head,.modal-head,footer .wrap,.actions,.tool-row{display:flex;align-items:center}
 .bar{height:calc(var(--bar) - 3px);justify-content:space-between;gap:18px}
 .brand{font:normal 27px Pixel;letter-spacing:.5px;gap:10px;white-space:nowrap;-webkit-text-stroke:1px}
 .brand img{width:48px}
@@ -24,7 +24,7 @@ nav{gap:clamp(9px,1.5vw,30px)}
 nav a{padding:7px 13px;border:2px solid transparent;border-radius:8px;gap:8px;white-space:nowrap}
 nav a[aria-current]{border-color:var(--edge);box-shadow:2px 2px var(--edge)}
 .settings{gap:15px}
-.settings .btn,.close-dialog,.paging .btn{padding:0;width:41px}
+.settings .btn,.close-dialog{padding:0;width:41px}
 #sound{width:78px;gap:8px}
 .bars{display:flex;gap:2px;height:18px;align-items:center}
 .bars b{width:3px;height:6px;background:currentColor}
@@ -80,13 +80,6 @@ h2 .icon{width:1.2em;height:1.2em}
 h3{font-size:20px;letter-spacing:.03em}
 .card-info p{font-size:14px;color:var(--soft);margin-top:3px}
 .card-info .icon{width:24px;height:24px}
-#pictures button{padding:10px 10px 12px;border-radius:6px;font-weight:bold;position:relative;overflow:visible}
-#pictures img{display:block;width:100%;aspect-ratio:1.53;object-fit:cover;border:1px solid var(--edge);margin-bottom:12px}
-#pictures button:before{position:absolute;content:"";width:32%;height:19px;top:-9px;left:34%;transform:rotate(-5deg);background:#ffdb7dd6}
-#pictures button:nth-child(2):before{background:#8bd8efdc;transform:rotate(4deg)}
-#pictures button:nth-child(3):before{background:#ffb7b2de}
-#pictures button:nth-child(4):before{background:#b0e992dc;transform:rotate(5deg)}
-#album .section-head{margin-bottom:34px}
 .studio{display:flex;align-items:center;justify-content:center;padding:38px;gap:9%;border-width:3px;--lift:4px;background:linear-gradient(110deg,var(--tint),var(--card) 67%)}
 .canvas-frame{width:min(39%,384px);background:var(--paper);padding:10px;border:2px solid var(--edge);border-radius:7px;box-shadow:3px 3px var(--edge)}
 canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;touch-action:none}
@@ -110,7 +103,7 @@ html:has(dialog[open]){overflow:hidden}
 dialog{background:var(--paper);border-width:3px;color:var(--ink);padding:0;width:min(850px,92vw);max-height:88dvh;--lift:5px;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(16,33,59,.59);backdrop-filter:blur(4px)}
-.modal-head,.paging{padding:17px 24px;justify-content:space-between;background:var(--card);border-bottom:2px solid var(--edge)}
+.modal-head{padding:17px 24px;justify-content:space-between;background:var(--card);border-bottom:2px solid var(--edge)}
 .modal-head h2{font-size:26px}
 .query{padding:20px 24px 10px}
 .query label{display:flex;align-items:center;gap:10px;border:2px solid var(--edge);border-radius:8px;background:var(--card);padding:9px 13px}
@@ -125,10 +118,6 @@ dialog::backdrop{background:rgba(16,33,59,.59);backdrop-filter:blur(4px)}
 #results a div{min-width:0;flex:1}
 #results strong,#results small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #results small{margin-top:1px;text-align:left}
-#lightbox{width:min(970px,94vw);max-height:92dvh}
-#picture{min-height:0;max-height:66dvh;width:100%;object-fit:contain;background:#101c31}
-.paging{border-bottom:0;border-top:2px solid var(--edge);font:22px Pixel}
-#prev .arrow{transform:rotate(180deg)}
 :root.night{--ink:#fff8de;--edge:#080f23;--paper:#202e49;--card:#2d405f;--dot:#37465e;--soft:#b6cbe5;--rule:#506784;--tint:#284967;color-scheme:dark}
 .night .hero{background:#0c1941}
 .night .scene:before{filter:brightness(.57) saturate(.95) hue-rotate(20deg)}
@@ -189,7 +178,7 @@ dialog::backdrop{background:rgba(16,33,59,.59);backdrop-filter:blur(4px)}
   .tools,.canvas-frame{width:min(100%,360px)}
   .tools p,.tools h3{display:none}
   #palette{margin-top:0;gap:12px}
-  .modal-head,.paging,.query{padding:13px}
+  .modal-head,.query{padding:13px}
   .query{padding-bottom:5px}
   #categories{margin:12px 0;gap:8px}
   #categories button{flex:auto;font-size:14px;padding:2px 7px;min-height:33px}
@@ -218,9 +207,6 @@ dialog::backdrop{background:rgba(16,33,59,.59);backdrop-filter:blur(4px)}
   .cover{aspect-ratio:1.45;background-size:201% 201%;border-width:2px}
   .card-info{padding:10px;gap:2px}.card-info .icon{width:16px;height:16px}
   .card-info h3{font-size:clamp(14px,3.7vw,17px);letter-spacing:0}
-  #pictures button{padding:6px;font-size:14px}#pictures img{margin-bottom:7px}
-  #pictures button:before{height:13px;top:-6px}
-  #album .section-head{margin-bottom:22px}
   .studio{padding:19px;border-width:2px}
   footer{margin-top:42px;font-size:14px}
   .modal-head h2{font-size:23px}
@@ -235,7 +221,5 @@ dialog::backdrop{background:rgba(16,33,59,.59);backdrop-filter:blur(4px)}
   dialog[open]{overflow-y:auto}
   .modal-head{position:sticky;top:0;z-index:1;padding-block:8px}
   #results{overflow:visible}
-  #picture{flex-shrink:0;max-height:46dvh}
-  .paging{padding-block:7px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::after,*::before{animation:none!important;transition:none!important}}

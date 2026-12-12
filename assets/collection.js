@@ -55,11 +55,3 @@ const works = [
 ].map(([name,category,path,detail], index) => ({
   name, category, path: path + '.html', detail, number: String(index+1).padStart(2,'0')
 }));
-
-const photos = [
-  ['校园鸟瞰','热点链接/俯瞰.jpg'],
-  ['初心广场','锚点链接.html/初心广场.jpg'],
-  ['图书馆','锚点链接.html/图书馆.jpeg'],
-  ['铁人雕像','table.html/铁人.jpg'],
-  ['2026 级迎新海报','第3章/xsy.jpg']
-];
