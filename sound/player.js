@@ -1,12 +1,12 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const records=[
- ['午夜频率','Midnight Frequency','Synthwave',58,24],
- ['落日余温','Afterglow','Lo-fi Pop',68,28],
- ['失重水域','Weightless','Dream Pop',79],
- ['红线疾驰','Redline','Night Drive',47,19],
- ['液态引力','Liquid Gravity','Electro',50],
- ['潮汐留白','Tidal Silence','Ambient',88]
-].map(([name,en,genre,length,clip],i)=>({i,name,en,genre,length,clip}));
+ {"i": 0, "name": "演员", "en": "Actor", "genre": "初学者", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/1d/bc/5c1dbc23-bde6-7276-a97b-78f5c325fa59/mzaf_1879729394428684960.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787930244", "store": "https://music.apple.com/hk/album/%E6%BC%94%E5%93%A1/1787929894?i=1787930244&uo=4&app=itunes"},
+ {"i": 1, "name": "认真的雪", "en": "Snowfall", "genre": "同名专辑", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/85/68/c88568a0-bbd3-40f3-c1ee-84ca0bc9e451/mzaf_3983147718028282654.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1789061392", "store": "https://music.apple.com/hk/album/%E8%AA%8D%E7%9C%9F%E7%9A%84%E9%9B%AA/1789061389?i=1789061392&uo=4&app=itunes"},
+ {"i": 2, "name": "丑八怪", "en": "The Ugly One", "genre": "意外", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/8e/8d/218e8d1b-3931-7d0a-3700-ecf642bd33be/mzaf_17027698660220435203.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1788255149", "store": "https://music.apple.com/hk/album/%E9%86%9C%E5%85%AB%E6%80%AA/1788255148?i=1788255149&uo=4&app=itunes"},
+ {"i": 3, "name": "天外来物", "en": "Extraterrestrial", "genre": "天外来物", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/bd/08/9ebd0814-3daf-04f1-2da3-ba0ff3417063/mzaf_9527436016886142791.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787447448", "store": "https://music.apple.com/hk/album/%E5%A4%A9%E5%A4%96%E4%BE%86%E7%89%A9/1787447447?i=1787447448&uo=4&app=itunes"},
+ {"i": 4, "name": "刚刚好", "en": "Just Right", "genre": "初学者", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/97/d5/0297d554-bde6-0dc3-6472-6f454e0988ca/mzaf_11697705464436414200.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787929902", "store": "https://music.apple.com/hk/album/%E5%89%9B%E5%89%9B%E5%A5%BD/1787929894?i=1787929902&uo=4&app=itunes"},
+ {"i": 5, "name": "绅士", "en": "Gentleman", "genre": "初学者", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/96/d6/3e96d673-9231-00b0-d3b0-d38d7bfb3d97/mzaf_6193193641209973281.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787930251", "store": "https://music.apple.com/hk/album/%E7%B4%B3%E5%A3%AB/1787929894?i=1787930251&uo=4&app=itunes"}
+];
 const featured=records.filter(t=>t.clip);
 const audio=$('#audio'), screen=$('#screen'), seek=$('#seek'), volume=$('#volume');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
@@ -17,7 +17,7 @@ const playing=i=>i===current&&!audio.paused;
 const pressed=(el,state)=>el.setAttribute('aria-pressed',String(state));
 let current=0, slide=0, artIndex=0, list=false, savedOnly=false, shuffled=false, loop=false;
 let likes=new Set();
-try{ likes=new Set(JSON.parse(localStorage.getItem('isle-favorites')||'[]')) }catch{}
+try{ likes=new Set(JSON.parse(localStorage.getItem('isle-singles-v2')||'[]')) }catch{}
 let toastTimer;
 function tell(message){
  clearTimeout(toastTimer);
@@ -34,7 +34,7 @@ function row(t){
 }
 function card(t){
  return `<article class="track" data-id="${t.i}">
- <button class="cover" data-play="${t.i}" aria-label="播放${t.name}">${art(t.i)}<span class="start">${icon('play')}</span></button>
+ <button class="cover" data-play="${t.i}" aria-label="试听${t.name}">${art(t.i)}<span class="start">${icon('play')}</span></button>
  <button class="expand" data-art="${t.i}" aria-label="放大${t.name}封面">${icon('expand')}</button>
  <div class="info"><div><button class="track-name" data-play="${t.i}">${t.name}</button><span class="detail">${t.genre}</span></div>${likeButton(t)}</div></article>`;
 }
@@ -49,19 +49,22 @@ function library(){
 }
 function setFavorite(i){
  if(likes.has(i))likes.delete(i);else likes.add(i);
- try{localStorage.setItem('isle-favorites',JSON.stringify([...likes]))}catch{tell('当前浏览器只能临时收藏')}
+ try{localStorage.setItem('isle-singles-v2',JSON.stringify([...likes]))}catch{tell('当前浏览器只能临时收藏')}
  if($('#library').open&&savedOnly)library();
  sync();
 }
 function sync(){
  const t=records[current];
  document.body.classList.toggle('playing',!audio.paused);
- $('#now').textContent=t.name;$('#genre').textContent=t.genre;
+ $('#now').textContent=t.name;$('#full').href=$('.service').href=t.full;
+ $('#full').ariaLabel='在 Apple Music 收听《'+t.name+'》完整版';
+ $('.store').href=t.store;
+ $('.store').ariaLabel='前往 iTunes 查看《'+t.name+'》';
  $('#thumb').className='art a'+current;
  $('#toggle').innerHTML=icon(audio.paused?'play':'pause');
- $('#toggle').ariaLabel=audio.paused?'播放':'暂停';
- $('#listen').innerHTML=playing(featured[slide].i)?icon('pause')+'暂停播放':icon('play')+'立即播放';
- $('#artPlay').innerHTML=playing(artIndex)?icon('pause')+'暂停播放':icon('play')+'播放单曲';
+ $('#toggle').ariaLabel=audio.paused?'试听':'暂停';
+ $('#listen').innerHTML=playing(featured[slide].i)?icon('pause')+'暂停试听':icon('play')+'立即试听';
+ $('#artPlay').innerHTML=playing(artIndex)?icon('pause')+'暂停试听':icon('play')+'试听单曲';
  pressed($('#favoriteNow'),likes.has(current));
  all('[data-like]').forEach(b=>pressed(b,likes.has(+b.dataset.like)));
  all('[data-id]').forEach(el=>{
@@ -69,7 +72,7 @@ function sync(){
    el.classList.toggle('active',on);
    el.querySelector('.switch .icon,.start .icon').outerHTML=icon(on?'pause':'play');
    const c=el.querySelector('.cover');
-   if(c)c.ariaLabel=(on?'暂停':'播放')+records[i].name;
+   if(c)c.ariaLabel=(on?'暂停':'试听')+records[i].name;
  });
 }
 function showLibrary(saved){
@@ -112,11 +115,11 @@ function play(i,force=false){
  if(!force&&playing(i)){audio.pause();return}
  connect();
  screen.pause();
- if(i!==current){
-   current=i;audio.src='sound/'+(i+1)+'.mp3';
+ if(i!==current||audio.error){
+   current=i;audio.src=records[i].url;
    seek.value=0;progress();
  }else if(force)audio.currentTime=0;
- audio.play().catch(err=>{if(err.name!=='AbortError')tell('暂时无法播放，请稍后重试');sync()});
+ audio.play().catch(err=>{if(err.name!=='AbortError')tell('试听加载失败，请联网重试或点击「听完整版」');sync()});
  sync();
 }
 function step(dir){
@@ -176,15 +179,15 @@ $('#listen').onclick=()=>play(featured[slide].i);
 $('#watch').onclick=()=>watch(featured[slide].i);
 $('.films').innerHTML=featured.map((t,j)=>`
  <article class="film"><button class="poster" aria-label="观看${t.name}" data-film="${t.i}">
- <img loading="lazy" src="sound/film${t.i+1}.webp" alt="">
+ <img loading="lazy" src="sound/scene${t.i+1}.webp" alt="">
  <span class="start">${icon('play')}</span><time>${format(t.clip)}</time></button>
- <h3>${t.name}</h3><p class="detail">${['光网律动','山间暮色','霓虹隧道'][j]} · ${t.en}</p></article>`).join('');
+ <h3>${t.name}</h3><p class="detail">${['空场','雪夜','星落'][j]} · 原创氛围短片</p></article>`).join('');
 let resumeMusic=false;
 function watch(i){
  resumeMusic=!audio.paused;audio.pause();
- $('#filmTitle').textContent=records[i].name+' · 音乐影像';
- screen.poster='sound/film'+(i+1)+'.webp';
- screen.src='sound/film'+(i+1)+'.mp4';
+ $('#filmTitle').textContent=records[i].name+' · 原创氛围短片（非官方 MV）';
+ screen.poster='sound/scene'+(i+1)+'.webp';
+ screen.src='sound/scene'+(i+1)+'.mp4';
  screen.volume=audio.volume;screen.muted=audio.muted;
  $('#cinema').showModal();
  screen.play().catch(()=>{});
@@ -228,6 +231,7 @@ all('dialog').forEach(d=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
  };
 });
+audio.src=records[0].url;
 renderTracks();showSlide(0);changeVolume();progress();
 
 // The coursework is isolated from the music library.
@@ -296,7 +300,7 @@ function animate(t){
    ink.fillRect(cx+(i-count*.5)*(w>700?5:3)-1,base-size*.5,2,size);
   }
  }
- ink.fillStyle=slide===0?'#bbf3ff':'#ffdbc4';
+ ink.fillStyle=slide===1?'#bbf3ff':'#ffdbc4';
  for(const [u,v,s,phase] of flecks){
   const x=w*(.28+.72*u)+Math.sin(phase+t*.0004)*18;
   const y=h*((v+1-(t*(.00001+.00004*s))%1)%1);

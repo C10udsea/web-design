@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#090a0e">
   <title>声屿 FM · SOUND ISLE</title>
   <link rel="icon" href="sound/mark.svg">
-  <link rel="preload" as="image" href="sound/stage.webp">
-  <link rel="stylesheet" href="sound/site.css">
+  <link rel="preload" as="image" href="sound/actor.webp">
+  <link rel="stylesheet" href="sound/site.css?v=actor1">
   <script src="sound/icons.js" defer></script>
-  <script src="assets/collection.js" defer></script>
-  <script src="sound/player.js" defer></script>
+  <script src="assets/collection.js?v=actor1" defer></script>
+  <script src="sound/player.js?v=actor1" defer></script>
 </head>
 <body>
 <header>
@@ -35,9 +35,9 @@
     <div class="wrap hero-body">
       <div class="intro">
         <div class="tag"><span class="equal"><b></b><b></b><b></b><b></b><b></b></span>本期主打<span class="dash"></span><span id="vol">VOL. 01</span></div>
-        <div id="headline" aria-live="polite"><h1>午夜频率</h1><p id="subtitle">MIDNIGHT FREQUENCY</p></div>
+        <div id="headline" aria-live="polite"><h1>演员</h1><p id="subtitle">ACTOR</p></div>
         <div class="hero-actions">
-          <button id="listen" class="pill primary"><i data-i="play"></i>立即播放</button>
+          <button id="listen" class="pill primary"><i data-i="play"></i>立即试听</button>
           <button id="watch" class="pill"><i data-i="video"></i>观看影像</button>
         </div>
       </div>
@@ -55,12 +55,13 @@
     <div class="section-head">
       <h2>精选单曲<small>TRACKS</small></h2>
       <div class="views">
-        <button id="playAll"><i data-i="play"></i>播放全部</button>
+        <button id="playAll"><i data-i="play"></i>全部试听</button>
         <button id="gridMode" aria-label="封面视图" title="封面视图" aria-pressed="true"><i data-i="grid"></i></button>
         <button id="listMode" aria-label="列表视图" title="列表视图" aria-pressed="false"><i data-i="list"></i></button>
       </div>
     </div>
     <div id="tracks"></div>
+    <div class="credit"><span>30 秒试听由 iTunes 提供 <small lang="en">Previews provided courtesy of iTunes</small></span><a class="store" target="_blank" rel="noopener"><img src="sound/itunes.svg" alt="在 iTunes 获取"></a></div>
   </section>
   <section id="films" class="wrap section">
     <div class="section-head"><h2>音乐影像<small>VISUALS</small></h2></div>
@@ -69,11 +70,11 @@
 </main>
 <footer><div class="wrap"><span>声屿 FM &nbsp; / &nbsp; SOUND ISLE</span><a href="#home">回到顶部<i data-i="up"></i></a></div></footer>
 <aside id="player" aria-label="音乐播放器">
-  <audio preload="metadata" src="sound/1.mp3" id="audio"></audio>
+  <audio preload="metadata" crossorigin="anonymous" id="audio"></audio>
   <div class="wrap player-bar">
     <div class="identity">
       <button class="gallery" aria-label="查看当前单曲封面"><span id="thumb" class="art a0"></span></button>
-      <div><strong id="now">午夜频率</strong><span id="genre">Synthwave</span></div>
+      <div><strong id="now">演员</strong><a id="full" target="_blank" rel="noopener">听完整版 ↗</a></div>
       <button id="favoriteNow" class="like" aria-label="收藏当前单曲"><i data-i="heart"></i></button>
       <canvas id="meter" width="152" height="64" aria-hidden="true"></canvas>
     </div>
@@ -85,9 +86,10 @@
         <button id="next" aria-label="下一首"><i data-i="skip"></i></button>
         <button id="loop" title="单曲循环" aria-pressed="false" aria-label="单曲循环"><i data-i="loop"></i></button>
       </div>
-      <div class="progress"><time id="time">0:00</time><input type="range" id="seek" min="0" max="100" step="0.05" value="0" aria-label="播放进度"><time id="end">0:57</time></div>
+      <div class="progress"><time id="time">0:00</time><input type="range" id="seek" min="0" max="100" step="0.05" value="0" aria-label="播放进度"><time id="end">0:30</time></div>
     </div>
     <div class="extras">
+      <a class="service" target="_blank" rel="noopener"><img src="sound/music.svg" alt="在 Apple Music 中收听"></a>
       <button id="mute" aria-label="静音"><i data-i="sound"></i></button>
       <input id="volume" type="range" min="0" max="1" value=".78" step=".01" aria-label="音量">
       <button id="queue" title="播放列表" aria-label="播放列表"><i data-i="queue"></i></button>
