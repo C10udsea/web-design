@@ -1,96 +1,122 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>我的像素小岛 · 网页设计作品集</title>
-  <link rel="icon" href="assets/logo.svg?v=island2">
-  <link rel="preload" href="assets/pixel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=island2">
-  <script defer src="assets/icons.js?v=island2"></script>
-  <script defer src="assets/collection.js?v=island2"></script>
-  <script defer src="assets/main.js?v=island2"></script>
-  <script defer src="assets/paint.js?v=island2"></script>
+  <meta name="theme-color" content="#090a0e">
+  <title>声屿 FM · SOUND ISLE</title>
+  <link rel="icon" href="sound/mark.svg">
+  <link rel="preload" as="image" href="sound/stage.webp">
+  <link rel="stylesheet" href="sound/site.css">
+  <script src="sound/icons.js" defer></script>
+  <script src="assets/collection.js" defer></script>
+  <script src="sound/player.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="#home"><img src="assets/logo.svg?v=island2" alt="">PIXEL ISLAND</a>
-      <nav aria-label="小岛导航">
-        <a href="#home" aria-current="location"><i data-icon="home"></i>首页</a>
-        <a href="#works"><i data-icon="folder"></i>作业展厅</a>
-        <a href="#studio"><i data-icon="pencil"></i>像素画板</a>
-      </nav>
-      <div class="settings">
-        <button id="sound" class="btn" title="播放小岛音乐" aria-label="播放小岛音乐" aria-pressed="false"><i data-icon="music"></i><span class="bars"><b></b><b></b><b></b><b></b><b></b></span></button>
-        <button id="theme" class="btn" aria-label="切换到夜晚" title="切换到夜晚"><i data-icon="sun"></i></button>
-        <audio id="song" preload="none" loop src="课程作业/video链接/test.mp3"></audio>
-      </div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img src="sound/mark.svg" alt="">声屿 <i>FM</i></a>
+    <nav aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#singles">精选单曲</a>
+      <a href="#films">音乐影像</a>
+      <button class="gallery">封面图集</button>
+    </nav>
+    <div class="side">
+      <button id="favorites" aria-label="我的收藏"><i data-i="heart"></i><span>我的收藏</span></button>
+      <button id="homework"><i data-i="folder"></i>课程作业</button>
     </div>
-  </header>
-
-  <main>
-    <section id="home" class="hero">
-      <div class="scene">
-        <button id="cat" aria-label="和码头的小猫打招呼"><span hidden>喵！</span></button>
-      </div>
-      <div class="wrap welcome">
-        <div class="greeting"><span><i data-icon="heart"></i><i data-icon="heart"></i><i data-icon="heart"></i></span>WELCOME TO MY ISLAND</div>
-        <h1 aria-label="我的像素小岛"><span class="letters" data-title="我的像素小岛" aria-hidden="true"><em>我的</em>像素小岛</span><i data-icon="star"></i><i data-icon="star"></i></h1>
-        <p>这里收藏了我的网页设计作业和像素创作。</p>
-        <div class="actions">
-          <button class="btn primary show-all"><i data-icon="play"></i>浏览作业</button>
-          <a class="btn" id="random" href="#works" target="_blank" rel="noopener"><i data-icon="dice"></i>随机逛逛</a>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="scene" aria-hidden="true"><div class="back active scene0"></div><div class="back scene1"></div><div class="back scene2"></div></div>
+    <canvas aria-hidden="true" id="dust"></canvas>
+    <div class="wrap hero-body">
+      <div class="intro">
+        <div class="tag"><span class="equal"><b></b><b></b><b></b><b></b><b></b></span>本期主打<span class="dash"></span><span id="vol">VOL. 01</span></div>
+        <div id="headline" aria-live="polite"><h1>午夜频率</h1><p id="subtitle">MIDNIGHT FREQUENCY</p></div>
+        <div class="hero-actions">
+          <button id="listen" class="pill primary"><i data-i="play"></i>立即播放</button>
+          <button id="watch" class="pill"><i data-i="video"></i>观看影像</button>
         </div>
       </div>
-    </section>
-
-    <section id="works" class="wrap section">
-      <div class="section-head">
-        <h2><i data-icon="folder"></i>作业展厅</h2><span class="en">WORKS</span>
-        <div class="rule"></div>
-        <button class="more show-all">全部作业 <span id="count"></span><i data-icon="arrow"></i></button>
-      </div>
-      <div id="features" class="grid"></div>
-    </section>
-
-    <section id="studio" class="wrap section">
-      <div class="section-head">
-        <h2><i data-icon="pencil"></i>像素画板</h2><span class="en">PIXEL ART</span>
-        <div class="rule"></div>
-      </div>
-      <div class="studio box">
-        <div class="canvas-frame">
-          <canvas id="board" width="480" height="480" tabindex="0" aria-label="十六格像素画板，也可用方向键移动，空格键上色"></canvas>
-        </div>
-        <div class="tools">
-          <h3>画一张小岛明信片<i data-icon="star"></i></h3>
-          <p>选一种颜色，在格子里点按或拖动。</p>
-          <div id="palette" aria-label="调色板"></div>
-          <div class="tool-row">
-            <button class="btn" id="eraser" aria-pressed="false">橡皮擦</button>
-            <button class="btn" id="undo">撤销</button>
-            <button class="btn" id="clear">清空</button>
-          </div>
-          <button class="btn primary" id="save">下载 PNG <i data-icon="arrow"></i></button>
-          <small id="save-status" role="status"></small>
+      <div class="slides" aria-label="切换主打曲目">
+        <div id="dots"></div>
+        <div class="arrows">
+          <span id="pageNo">01</span><span class="slash">/</span><span>03</span>
+          <button id="prevSlide" class="flip" aria-label="上一张主打"><i data-i="right"></i></button>
+          <button id="nextSlide" aria-label="下一张主打"><i data-i="right"></i></button>
         </div>
       </div>
-    </section>
-  </main>
-  <footer><div class="wrap"><span><i data-icon="heart"></i> PIXEL ISLAND</span><a href="#home">回到顶部 <i data-icon="arrow"></i></a></div></footer>
-
-  <dialog id="catalog" aria-labelledby="catalog-title">
-    <div class="modal-head">
-      <h2 id="catalog-title"><i data-icon="folder"></i>全部作业</h2>
-      <button class="btn close-dialog" aria-label="关闭目录"><i data-icon="close"></i></button>
     </div>
-    <div class="query">
-      <label><i data-icon="search"></i><input id="search" type="search" placeholder="搜索作业、章节或文件名" aria-label="搜索作业" autofocus></label>
-      <div id="categories"></div>
-      <p role="status" id="total"></p>
+  </section>
+  <section id="singles" class="wrap section">
+    <div class="section-head">
+      <h2>精选单曲<small>TRACKS</small></h2>
+      <div class="views">
+        <button id="playAll"><i data-i="play"></i>播放全部</button>
+        <button id="gridMode" aria-label="封面视图" title="封面视图" aria-pressed="true"><i data-i="grid"></i></button>
+        <button id="listMode" aria-label="列表视图" title="列表视图" aria-pressed="false"><i data-i="list"></i></button>
+      </div>
     </div>
-    <div id="results"></div>
-  </dialog>
+    <div id="tracks"></div>
+  </section>
+  <section id="films" class="wrap section">
+    <div class="section-head"><h2>音乐影像<small>VISUALS</small></h2></div>
+    <div class="films"></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>声屿 FM &nbsp; / &nbsp; SOUND ISLE</span><a href="#home">回到顶部<i data-i="up"></i></a></div></footer>
+<aside id="player" aria-label="音乐播放器">
+  <audio preload="metadata" src="sound/1.mp3" id="audio"></audio>
+  <div class="wrap player-bar">
+    <div class="identity">
+      <button class="gallery" aria-label="查看当前单曲封面"><span id="thumb" class="art a0"></span></button>
+      <div><strong id="now">午夜频率</strong><span id="genre">Synthwave</span></div>
+      <button id="favoriteNow" class="like" aria-label="收藏当前单曲"><i data-i="heart"></i></button>
+      <canvas id="meter" width="152" height="64" aria-hidden="true"></canvas>
+    </div>
+    <div class="deck">
+      <div class="controls">
+        <button id="shuffle" title="随机播放" aria-pressed="false" aria-label="随机播放"><i data-i="shuffle"></i></button>
+        <button id="previous" class="flip" aria-label="上一首"><i data-i="skip"></i></button>
+        <button class="mainPlay" id="toggle" aria-label="播放"><i data-i="play"></i></button>
+        <button id="next" aria-label="下一首"><i data-i="skip"></i></button>
+        <button id="loop" title="单曲循环" aria-pressed="false" aria-label="单曲循环"><i data-i="loop"></i></button>
+      </div>
+      <div class="progress"><time id="time">0:00</time><input type="range" id="seek" min="0" max="100" step="0.05" value="0" aria-label="播放进度"><time id="end">0:57</time></div>
+    </div>
+    <div class="extras">
+      <button id="mute" aria-label="静音"><i data-i="sound"></i></button>
+      <input id="volume" type="range" min="0" max="1" value=".78" step=".01" aria-label="音量">
+      <button id="queue" title="播放列表" aria-label="播放列表"><i data-i="queue"></i></button>
+    </div>
+  </div>
+</aside>
+<dialog id="catalog" aria-labelledby="catalogTitle">
+  <div class="modal-head"><h2 id="catalogTitle">课程作业</h2><button class="close" aria-label="关闭"><i data-i="close"></i></button></div>
+  <div class="query"><label><i data-i="search"></i><input id="search" type="search" placeholder="搜索作业、章节或文件名" aria-label="搜索作业"></label><div id="categories"></div><p id="total" role="status"></p></div>
+  <div id="results"></div>
+</dialog>
+<dialog id="library" aria-labelledby="libTitle">
+  <div class="modal-head"><h2 id="libTitle"></h2><button class="close" aria-label="关闭"><i data-i="close"></i></button></div>
+  <div id="library-list"></div>
+</dialog>
+<dialog id="gallery" aria-label="封面图集">
+  <div class="modal-head"><h2>封面图集</h2><button class="close" aria-label="关闭"><i data-i="close"></i></button></div>
+  <div id="picture"></div>
+  <div class="picControls">
+    <button id="prevArt" class="flip" aria-label="上一张"><i data-i="right"></i></button>
+    <div aria-live="polite"><strong id="artTitle"></strong><span id="artNum"></span></div>
+    <button id="nextArt" aria-label="下一张"><i data-i="right"></i></button>
+  </div>
+  <button id="artPlay" class="pill primary"></button>
+</dialog>
+<dialog id="cinema" aria-labelledby="filmTitle">
+  <div class="modal-head"><h2 id="filmTitle"></h2><button class="close" aria-label="关闭"><i data-i="close"></i></button></div>
+  <video id="screen" controls playsinline preload="none"></video>
+</dialog>
+<div id="toast" role="status"></div>
 </body>
 </html>
