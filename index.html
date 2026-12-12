@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>网页设计作品集 · 课程作业展示</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preload" href="assets/campus.webp" as="image">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/icons.js"></script>
+  <script defer src="assets/collection.js"></script>
+  <script defer src="assets/main.js"></script>
+  <script defer src="assets/paint.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/logo.svg" alt="">课程作品集</a>
+      <nav aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#works">精选作业</a>
+        <a href="#album">校园相册</a>
+        <a href="#studio">像素画板</a>
+      </nav>
+      <div class="settings">
+        <button class="show-all quick" aria-label="搜索作业"><i data-icon="search"></i><span>搜索作业</span></button>
+        <button id="theme" aria-label="切换深色模式"><i data-icon="moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div class="wrap welcome">
+        <div class="eyebrow">WEB DESIGN PORTFOLIO</div>
+        <h1>网页设计作品集</h1>
+        <p>从 HTML 结构到 CSS 样式，<span class="summary">收录 <span id="count"></span> 份网页设计课堂练习。</span></p>
+        <button class="btn primary show-all">浏览全部作业<i data-icon="arrow"></i></button>
+      </div>
+    </section>
+
+    <section id="works" class="wrap section">
+      <div class="section-head">
+        <h2>精选作业</h2>
+        <button class="more show-all">全部作业<i data-icon="arrow"></i></button>
+      </div>
+      <div id="features" class="grid"></div>
+    </section>
+
+    <section id="album" class="wrap section">
+      <div class="section-head">
+        <h2>校园相册</h2>
+        <button class="more" id="viewPhotos">查看相册 <i data-icon="arrow"></i></button>
+      </div>
+      <div id="pictures" class="grid"></div>
+    </section>
+
+    <section id="studio" class="wrap section">
+      <div class="section-head">
+        <h2>像素画板</h2>
+      </div>
+      <div class="studio box">
+        <div class="canvas-frame">
+          <canvas id="board" width="480" height="480" tabindex="0" aria-label="16 × 16 像素画板，也可用方向键移动，空格键上色"></canvas>
+        </div>
+        <div class="tools">
+          <h3>16 × 16 像素创作</h3>
+          <p>选一种颜色，在格子里点按或拖动。</p>
+          <div id="palette" aria-label="调色板"></div>
+          <div class="tool-row">
+            <button class="btn" id="eraser" aria-pressed="false">橡皮擦</button>
+            <button class="btn" id="undo">撤销</button>
+            <button class="btn" id="clear">清空</button>
+          </div>
+          <button class="btn primary" id="save">下载 PNG <i data-icon="arrow"></i></button>
+          <small id="save-status" role="status"></small>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>网页设计课程作品集</span><a href="#home">回到顶部 <i data-icon="arrow"></i></a></div></footer>
+
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <div class="modal-head">
+      <h2 id="catalog-title">作业目录</h2>
+      <button class="btn close-dialog" aria-label="关闭目录"><i data-icon="close"></i></button>
+    </div>
+    <div class="query">
+      <label><i data-icon="search"></i><input id="search" type="search" placeholder="搜索作业、章节或文件名" aria-label="搜索作业" autofocus></label>
+      <div id="categories"></div>
+      <p role="status" id="total"></p>
+    </div>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="lightbox" aria-label="校园照片">
+    <div class="modal-head">
+      <h2><span id="caption"></span></h2>
+      <button class="btn close-dialog" aria-label="关闭照片"><i data-icon="close"></i></button>
+    </div>
+    <img id="picture" alt="">
+    <div class="paging">
+      <button class="btn" id="prev" aria-label="上一张"><i data-icon="arrow"></i></button>
+      <span id="position" aria-live="polite"></span>
+      <button class="btn" id="next" aria-label="下一张"><i data-icon="arrow"></i></button>
+    </div>
+  </dialog>
+</body>
+</html>

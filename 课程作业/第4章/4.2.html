@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行内样式表应用</title>
+    <style>
+        h1.newstyle{
+            color: red;
+            border-width:1;
+            border: solid;
+        }
+    </style>
+</head>
+<body>
+    <p style="font-size:20pt;font-weight:bold;color:red;">
+        这个内嵌样式定义段落里面的文字是28pt的粗体,字体颜色为红色。
+    </p>
+    <p>
+        这段内容没有使用内嵌样式。
+    </p>
+    <h1 class="newstyle">
+        这个标题使用了Style
+    </h1>
+    <h1>
+        这个标题没有使用Style
+    </h1>
+</body>
+</html>

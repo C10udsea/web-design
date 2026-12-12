@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>薛之谦歌单 超链接+锚点练习</title>
+    <style>
+        body{
+            margin:40px;
+            font-family: "微软雅黑";
+            background-color: #f6f7f9;
+        }
+        .box{
+            background:#fff;
+            padding:30px;
+            width:550px;
+            border-radius:12px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+        img{
+            width:220px;
+            border-radius:8px;
+        }
+        a{
+            display:block;
+            margin:14px 0;
+            color:#2563eb;
+            text-decoration:none;
+            font-size:18px;
+        }
+        a:hover{
+            color:#f43f5e;
+            text-decoration:underline;
+        }
+        /* 拉开间距，方便看锚点跳转效果 */
+        .space{
+            height:600px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>薛之谦热门歌单</h2>
+        <!-- 锚点跳转：点击跳转到页面底部【歌手简介】 -->
+        <a href="#intro">点击查看薛之谦简介（锚点链接）</a>
+        <br>
+        <!--图片超链接：点击图片跳转网易云主页-->
+        <a href="https://music.163.com/#/artist?id=6906" target="_blank">
+            <img src="xuezhiqian.jpg" alt="薛之谦">
+        </a>
+
+        <br>
+        <!--歌曲外部超链接，新窗口打开-->
+        <a href="https://music.163.com/#/song?id=208378" target="_blank">《演员》</a>
+        <a href="https://music.163.com/#/song?id=41382780" target="_blank">《天外来物》</a>
+        <a href="https://music.163.com/#/song?id=288055" target="_blank">《丑八怪》</a>
+        <a href="https://music.163.com/#/song?id=1297815083" target="_blank">《无数》</a>
+        <a href="https://music.163.com/#/artist?id=6906" target="_blank">👉 进入薛之谦网易云完整主页</a>
+
+        <!-- 空白区域，制造页面长度，锚点效果明显 -->
+        <div class="space"></div>
+
+        <!--锚点目标 id="intro"-->
+        <h3 id="intro">歌手简介</h3>
+        <p>薛之谦，中国内地创作歌手、音乐制作人，代表作《演员》《天外来物》等。</p>
+        <!--返回顶部锚点-->
+        <a href="#">返回页面顶部</a>
+    </div>
+</body>
+</html>
+
