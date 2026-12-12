@@ -1,10 +1,10 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 function remember(key,value){
-  try{localStorage.setItem('course-'+key,JSON.stringify(value));return true}catch{return false}
+  try{localStorage.setItem('pixel-island-'+key,JSON.stringify(value));return true}catch{return false}
 }
 function recall(key){
-  try{return JSON.parse(localStorage.getItem('course-'+key))}catch{return null}
+  try{return JSON.parse(localStorage.getItem('pixel-island-'+key))}catch{return null}
 }
 
 const nav = all('nav a');
@@ -29,8 +29,8 @@ addEventListener('hashchange',markSection);
 const theme = $('#theme');
 function setNight(enabled){
   document.documentElement.classList.toggle('night',enabled);
-  theme.innerHTML=icon(enabled?'sun':'moon');
-  theme.ariaLabel=theme.title=enabled?'切换浅色模式':'切换深色模式';
+  theme.innerHTML=icon(enabled?'moon':'sun');
+  theme.ariaLabel=theme.title=enabled?'切换到白天':'切换到夜晚';
 }
 setNight(recall('night') === true);
 theme.onclick=()=>{
@@ -39,12 +39,57 @@ theme.onclick=()=>{
   remember('night',night);
 };
 
+const song=$('#song'), sound=$('#sound');
+song.volume=.5;
+sound.onclick=async()=>{
+  if(song.paused){
+    try{await song.play()}catch{sound.ariaLabel=sound.title='音乐加载失败，点击重试'}
+  }else song.pause();
+};
+song.onplay=song.onpause=()=>{
+  sound.setAttribute('aria-pressed',String(!song.paused));
+  sound.ariaLabel=sound.title=song.paused?'播放小岛音乐':'暂停小岛音乐';
+};
+
+let bubbleTimer, greetingIndex=0;
+const greetings=['喵！欢迎登岛','今天也来画一格吧','一起去看海吗？','我在等小鱼上钩…'];
+$('#cat').onclick=()=>{
+  clearTimeout(bubbleTimer);
+  const bubble=$('#cat span');
+  bubble.textContent=greetings[greetingIndex++ % greetings.length];
+  bubble.hidden=false;
+  bubbleTimer=setTimeout(()=>bubble.hidden=true,2400);
+};
+for(let i=0;i<24;i++){
+  const sparkle=document.createElement('i');
+  sparkle.className='glint';
+  sparkle.style.cssText=`left:${(i*37)%98}%;top:${84+(i*7)%15}%;animation-delay:-${(i*13)%29/10}s`;
+  $('.scene').append(sparkle);
+  const star=document.createElement('i');
+  star.className='glint sky';
+  const x=2+(i*31)%72;
+  const y=x>37 ? 3+(i*i*11+i*5)%28 : 3+(i*i*3+i*5)%11;
+  star.style.cssText=`left:${x}%;top:${y}%;animation-delay:-${(i*13)%37/10}s`;
+  $('.scene').append(star);
+}
+
+// Each link goes straight to its original entry page, leaving the island open.
 const linkAttrs=w=>`href="${base+w.path}" target="_blank" rel="noopener" title="在新标签页打开 · ${w.name}"`;
 $('#features').innerHTML=works.slice(0,4).map(w=>`
   <a class="feature box" ${linkAttrs(w)}>
     <span class="cover"></span>
     <div class="card-info"><div><h3>${w.name}</h3><p>${w.detail}</p></div>${icon('open')}</div>
   </a>`).join('');
+function roll(){
+  const a=$('#random');
+  const choices=works.filter(w=>a.getAttribute('href')!==base+w.path);
+  const work=choices[Math.floor(Math.random()*choices.length)];
+  a.href=base+work.path;
+  a.title='随机打开一份作业';
+}
+roll();
+$('#random').onclick=()=>setTimeout(roll,100);
+
 const catalog=$('#catalog'), results=$('#results'), search=$('#search');
 const categories=['全部',...new Set(works.map(w=>w.category))];
 let category='全部';
@@ -72,8 +117,7 @@ all('.show-all').forEach(b=>b.onclick=()=>{
   category='全部';
   renderCatalog();
   catalog.showModal();
-  if (b.matches('.quick')) search.focus();
-  else if (matchMedia('(pointer:coarse)').matches) search.blur();
+  if(matchMedia('(pointer:coarse)').matches) search.blur();
 });
 all('dialog').forEach(d=>{
   d.querySelector('.close-dialog').onclick=()=>d.close();

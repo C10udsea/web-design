@@ -4,11 +4,11 @@
   const names = ['深蓝','灰蓝','银灰','白色','棕色','驼色','杏色','米色',
                  '珊瑚红','粉红','橙色','金黄','嫩绿','青绿','天蓝','紫罗兰'];
   const initial=[
-    '................','................','...........bb...','..........bbbb..',
-    '.....1....bbbb..','....121....bb...','...12221........','..1111111.......',
-    '..1111111..1....','.111111111121...','.1111111112221..','1111111111122211',
-    '0000000000000000','2222222222222222','...222..22222...','................'
-  ].join('').split('').map(c=>c==='.'?-1:parseInt(c,16));
+    '................','................','....000..000....','...0888008880...',
+    '..089888888880..','..099888888880..','..088888888880..','..088888888880..',
+    '...0888888880...','....08888880....','.....088880.....','......0880......',
+    '.......00.......','................','................','................'
+  ].join('').split('').map(c=>c==='.'?-1:Number(c));
   const draft=recall('art');
   let cells=Array.isArray(draft)&&draft.length===256&&draft.every(c=>Number.isInteger(c)&&c>=-1&&c<16)?draft:initial;
   let color=14, pointer=null, last, keyboard=0;
@@ -18,7 +18,7 @@
     const size=context.canvas.width/16;
     cells.forEach((value,i)=>{
       const x=i%16*size,y=Math.floor(i/16)*size;
-      context.fillStyle=colors[value]||'#ffffff';
+      context.fillStyle=colors[value]||'#fffdf5';
       context.fillRect(x,y,size,size);
       if(grid){
         context.strokeStyle='#bccada7f';
@@ -63,7 +63,7 @@
     out.width=out.height=1024;
     paint(out.getContext('2d'),false);
     const link=document.createElement('a');
-    link.download='像素画.png';
+    link.download='像素明信片.png';
     link.href=out.toDataURL('image/png');
     link.click();
   };

@@ -3,52 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>网页设计作品集 · 课程作业展示</title>
-  <link rel="icon" href="assets/logo.svg">
-  <link rel="preload" href="assets/campus.webp" as="image">
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/icons.js"></script>
-  <script defer src="assets/collection.js"></script>
-  <script defer src="assets/main.js"></script>
-  <script defer src="assets/paint.js"></script>
+  <title>我的像素小岛 · 网页设计作品集</title>
+  <link rel="icon" href="assets/logo.svg?v=island">
+  <link rel="preload" href="assets/pixel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=island">
+  <script defer src="assets/icons.js?v=island"></script>
+  <script defer src="assets/collection.js?v=island"></script>
+  <script defer src="assets/main.js?v=island"></script>
+  <script defer src="assets/paint.js?v=island"></script>
 </head>
 <body>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#home"><img src="assets/logo.svg" alt="">课程作品集</a>
-      <nav aria-label="主导航">
-        <a href="#home" aria-current="location">首页</a>
-        <a href="#works">精选作业</a>
-        <a href="#album">校园相册</a>
-        <a href="#studio">像素画板</a>
+      <a class="brand" href="#home"><img src="assets/logo.svg?v=island" alt="">PIXEL ISLAND</a>
+      <nav aria-label="小岛导航">
+        <a href="#home" aria-current="location"><i data-icon="home"></i>首页</a>
+        <a href="#works"><i data-icon="folder"></i>作业展厅</a>
+        <a href="#album"><i data-icon="photo"></i>校园相册</a>
+        <a href="#studio"><i data-icon="pencil"></i>像素画板</a>
       </nav>
       <div class="settings">
-        <button class="show-all quick" aria-label="搜索作业"><i data-icon="search"></i><span>搜索作业</span></button>
-        <button id="theme" aria-label="切换深色模式"><i data-icon="moon"></i></button>
+        <button id="sound" class="btn" title="播放小岛音乐" aria-label="播放小岛音乐" aria-pressed="false"><i data-icon="music"></i><span class="bars"><b></b><b></b><b></b><b></b><b></b></span></button>
+        <button id="theme" class="btn" aria-label="切换到夜晚" title="切换到夜晚"><i data-icon="sun"></i></button>
+        <audio id="song" preload="none" loop src="课程作业/video链接/test.mp3"></audio>
       </div>
     </div>
   </header>
+
   <main>
     <section id="home" class="hero">
+      <div class="scene">
+        <button id="cat" aria-label="和码头的小猫打招呼"><span hidden>喵！</span></button>
+      </div>
       <div class="wrap welcome">
-        <div class="eyebrow">WEB DESIGN PORTFOLIO</div>
-        <h1>网页设计作品集</h1>
-        <p>从 HTML 结构到 CSS 样式，<span class="summary">收录 <span id="count"></span> 份网页设计课堂练习。</span></p>
-        <button class="btn primary show-all">浏览全部作业<i data-icon="arrow"></i></button>
+        <div class="greeting"><span><i data-icon="heart"></i><i data-icon="heart"></i><i data-icon="heart"></i></span>WELCOME TO MY ISLAND</div>
+        <h1 aria-label="我的像素小岛"><span class="letters" data-title="我的像素小岛" aria-hidden="true"><em>我的</em>像素小岛</span><i data-icon="star"></i><i data-icon="star"></i></h1>
+        <p>收藏我的网页设计作业，记录校园里的美好瞬间。</p>
+        <div class="actions">
+          <button class="btn primary show-all"><i data-icon="play"></i>浏览作业</button>
+          <a class="btn" id="random" href="#works" target="_blank" rel="noopener"><i data-icon="dice"></i>随机逛逛</a>
+        </div>
       </div>
     </section>
 
     <section id="works" class="wrap section">
       <div class="section-head">
-        <h2>精选作业</h2>
-        <button class="more show-all">全部作业<i data-icon="arrow"></i></button>
+        <h2><i data-icon="folder"></i>作业展厅</h2><span class="en">WORKS</span>
+        <div class="rule"></div>
+        <button class="more show-all">全部作业 <span id="count"></span><i data-icon="arrow"></i></button>
       </div>
       <div id="features" class="grid"></div>
     </section>
 
     <section id="album" class="wrap section">
       <div class="section-head">
-        <h2>校园相册</h2>
+        <h2><i data-icon="photo"></i>校园相册</h2><span class="en">ALBUM</span>
+        <div class="rule"></div>
         <button class="more" id="viewPhotos">查看相册 <i data-icon="arrow"></i></button>
       </div>
       <div id="pictures" class="grid"></div>
@@ -56,14 +66,15 @@
 
     <section id="studio" class="wrap section">
       <div class="section-head">
-        <h2>像素画板</h2>
+        <h2><i data-icon="pencil"></i>像素画板</h2><span class="en">PIXEL ART</span>
+        <div class="rule"></div>
       </div>
       <div class="studio box">
         <div class="canvas-frame">
-          <canvas id="board" width="480" height="480" tabindex="0" aria-label="16 × 16 像素画板，也可用方向键移动，空格键上色"></canvas>
+          <canvas id="board" width="480" height="480" tabindex="0" aria-label="十六格像素画板，也可用方向键移动，空格键上色"></canvas>
         </div>
         <div class="tools">
-          <h3>16 × 16 像素创作</h3>
+          <h3>画一张小岛明信片<i data-icon="star"></i></h3>
           <p>选一种颜色，在格子里点按或拖动。</p>
           <div id="palette" aria-label="调色板"></div>
           <div class="tool-row">
@@ -77,11 +88,11 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>网页设计课程作品集</span><a href="#home">回到顶部 <i data-icon="arrow"></i></a></div></footer>
+  <footer><div class="wrap"><span><i data-icon="heart"></i> PIXEL ISLAND</span><a href="#home">回到顶部 <i data-icon="arrow"></i></a></div></footer>
 
   <dialog id="catalog" aria-labelledby="catalog-title">
     <div class="modal-head">
-      <h2 id="catalog-title">作业目录</h2>
+      <h2 id="catalog-title"><i data-icon="folder"></i>全部作业</h2>
       <button class="btn close-dialog" aria-label="关闭目录"><i data-icon="close"></i></button>
     </div>
     <div class="query">
@@ -93,7 +104,7 @@
   </dialog>
   <dialog id="lightbox" aria-label="校园照片">
     <div class="modal-head">
-      <h2><span id="caption"></span></h2>
+      <h2><i data-icon="photo"></i><span id="caption"></span></h2>
       <button class="btn close-dialog" aria-label="关闭照片"><i data-icon="close"></i></button>
     </div>
     <img id="picture" alt="">
