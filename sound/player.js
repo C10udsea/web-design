@@ -1,11 +1,11 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const records=[
- {"i": 0, "name": "演员", "en": "Actor", "genre": "初学者", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/1d/bc/5c1dbc23-bde6-7276-a97b-78f5c325fa59/mzaf_1879729394428684960.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787930244", "store": "https://music.apple.com/hk/album/%E6%BC%94%E5%93%A1/1787929894?i=1787930244&uo=4&app=itunes"},
- {"i": 1, "name": "认真的雪", "en": "Snowfall", "genre": "同名专辑", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/85/68/c88568a0-bbd3-40f3-c1ee-84ca0bc9e451/mzaf_3983147718028282654.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1789061392", "store": "https://music.apple.com/hk/album/%E8%AA%8D%E7%9C%9F%E7%9A%84%E9%9B%AA/1789061389?i=1789061392&uo=4&app=itunes"},
- {"i": 2, "name": "丑八怪", "en": "The Ugly One", "genre": "意外", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/8e/8d/218e8d1b-3931-7d0a-3700-ecf642bd33be/mzaf_17027698660220435203.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1788255149", "store": "https://music.apple.com/hk/album/%E9%86%9C%E5%85%AB%E6%80%AA/1788255148?i=1788255149&uo=4&app=itunes"},
- {"i": 3, "name": "天外来物", "en": "Extraterrestrial", "genre": "天外来物", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/bd/08/9ebd0814-3daf-04f1-2da3-ba0ff3417063/mzaf_9527436016886142791.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787447448", "store": "https://music.apple.com/hk/album/%E5%A4%A9%E5%A4%96%E4%BE%86%E7%89%A9/1787447447?i=1787447448&uo=4&app=itunes"},
- {"i": 4, "name": "刚刚好", "en": "Just Right", "genre": "初学者", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/97/d5/0297d554-bde6-0dc3-6472-6f454e0988ca/mzaf_11697705464436414200.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787929902", "store": "https://music.apple.com/hk/album/%E5%89%9B%E5%89%9B%E5%A5%BD/1787929894?i=1787929902&uo=4&app=itunes"},
- {"i": 5, "name": "绅士", "en": "Gentleman", "genre": "初学者", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/96/d6/3e96d673-9231-00b0-d3b0-d38d7bfb3d97/mzaf_6193193641209973281.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787930251", "store": "https://music.apple.com/hk/album/%E7%B4%B3%E5%A3%AB/1787929894?i=1787930251&uo=4&app=itunes"}
+ {"i": 0, "name": "演员", "en": "Actor", "genre": "初学者", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/1d/bc/5c1dbc23-bde6-7276-a97b-78f5c325fa59/mzaf_1879729394428684960.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787930244"},
+ {"i": 1, "name": "认真的雪", "en": "Snowfall", "genre": "同名专辑", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/85/68/c88568a0-bbd3-40f3-c1ee-84ca0bc9e451/mzaf_3983147718028282654.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1789061392"},
+ {"i": 2, "name": "丑八怪", "en": "The Ugly One", "genre": "意外", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/8e/8d/218e8d1b-3931-7d0a-3700-ecf642bd33be/mzaf_17027698660220435203.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1788255149"},
+ {"i": 3, "name": "天外来物", "en": "Extraterrestrial", "genre": "天外来物", "length": 30, "clip": 16, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/bd/08/9ebd0814-3daf-04f1-2da3-ba0ff3417063/mzaf_9527436016886142791.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787447448"},
+ {"i": 4, "name": "刚刚好", "en": "Just Right", "genre": "初学者", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/97/d5/0297d554-bde6-0dc3-6472-6f454e0988ca/mzaf_11697705464436414200.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787929902"},
+ {"i": 5, "name": "绅士", "en": "Gentleman", "genre": "初学者", "length": 30, "clip": null, "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/96/d6/3e96d673-9231-00b0-d3b0-d38d7bfb3d97/mzaf_6193193641209973281.plus.aac.p.m4a", "full": "https://music.apple.com/cn/song/1787930251"}
 ];
 const featured=records.filter(t=>t.clip);
 const audio=$('#audio'), screen=$('#screen'), seek=$('#seek'), volume=$('#volume');
@@ -58,7 +58,7 @@ function sync(){
  document.body.classList.toggle('playing',!audio.paused);
  $('#now').textContent=t.name;$('#full').href=$('.service').href=t.full;
  $('#full').ariaLabel='在 Apple Music 收听《'+t.name+'》完整版';
- $('.store').href=t.store;
+ $('.store').href=t.full+'?app=itunes';
  $('.store').ariaLabel='前往 iTunes 查看《'+t.name+'》';
  $('#thumb').className='art a'+current;
  $('#toggle').innerHTML=icon(audio.paused?'play':'pause');
